@@ -1,21 +1,21 @@
 const fs = require('fs');
 
 function convertToDecimal(base, value) {
-    return BigInt(parseInt(value, base));
+    return parseInt(value, base);
 }
 
 function lagrangeInterpolation(points) {
-    let result = 0n;
+    let result = 0;
     for (let i = 0; i < points.length; i++) {
-        let xi = BigInt(points[i][0]);
+        let xi = points[i][0];
         let yi = points[i][1];
 
         let numerator = yi;
-        let denominator = 1n;
+        let denominator = 1;
 
         for (let j = 0; j < points.length; j++) {
             if (i !== j) {
-                let xj = BigInt(points[j][0]);
+                let xj = points[j][0];
                 numerator = numerator * (-xj);
                 denominator = denominator * (xi - xj);
             }
@@ -54,7 +54,7 @@ function solveTestCase(fileName) {
                 console.error(`At least ${k} points are required for Lagrange interpolation.`);
             } else {
                 let secret = lagrangeInterpolation(points);
-                console.log(`Recovered secret (c): ${secret.toString()}`);
+                console.log(`Recovered secret (c): ${secret}`);
             }
         } catch (error) {
             console.error(`Error parsing JSON from ${fileName}: ${error}`);
@@ -62,7 +62,6 @@ function solveTestCase(fileName) {
     });
 }
 
-// Get command line argument for the JSON file
 const args = process.argv.slice(2);
 if (args.length > 0) {
     solveTestCase(args[0]);
